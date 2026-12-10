@@ -5,27 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Campus Marketplace</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; }
-    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
-    main { padding: 24px; }
+    body { font-family: Arial, sans-serif; margin: 0; color: #222; }
+    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; color: #1a4f8a; }
+    main { padding: 24px; max-width: 980px; margin: 0 auto; }
     .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
       padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
     .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { border: 1px solid #ccc; border-radius: 6px; padding: 12px; }
+    .card, .box { border: 1px solid #ccc; border-radius: 6px; padding: 14px; margin-bottom: 18px; }
+    .auth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .invoice { background: #f8fafc; border: 1px solid #1a4f8a; border-radius: 6px; padding: 14px; margin-top: 12px; display: none; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+    button { background: #1a4f8a; color: #fff; border: none; padding: 6px 11px; border-radius: 4px; cursor: pointer; }
+    button.sec { background: #555; }
+    button.del { background: #b71c1c; }
+    input { padding: 6px; border: 1px solid #ccc; border-radius: 4px; }
   </style>
 </head>
 <body>
   <header>
     <h1>Campus Marketplace</h1>
-    <nav id="nav"></nav>
+    <nav id="nav">
+      <strong id="user-status">Guest</strong>
+      <button id="logout-btn" class="del" onclick="logout()" style="display:none; margin-left:10px;">Logout</button>
+    </nav>
   </header>
+
   <main>
     <div id="error-banner" class="error-banner" role="alert"></div>
-    <section id="app">
-      <h2>Products</h2>
+
+    <!-- M1: Auth -->
+    <section id="auth-box" class="box">
+      <h2>1. Account (Login / Register)</h2>
+      <div class="auth-grid">
+        <form onsubmit="handleAuth(event, 'login')">
+          <strong>Login</strong><br><br>
+          <input id="login-user" placeholder="Username" required>
+          <input id="login-pass" type="password" placeholder="Password" required>
+          <button type="submit">Login</button>
+        </form>
+        <form onsubmit="handleAuth(event, 'register')">
+          <strong>Create New Account</strong><br><br>
+          <input id="reg-user" placeholder="New username" required>
+          <input id="reg-pass" type="password" placeholder="New password" required>
+          <button type="submit" class="sec">Register</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- M2: Catalog -->
+    <section id="app" class="box">
+      <h2>2. Products</h2>
       <div id="product-list" class="products"></div>
     </section>
+
+    <!-- M3: Cart -->
+    <section class="box">
+      <h2>3. Shopping Cart</h2>
+      <div id="cart-list">Log in to view your cart.</div>
+      <p><strong id="cart-total"></strong></p>
+      <button onclick="checkout()">Place Order (Checkout)</button>
+    </section>
+
+    <!-- M4: Orders & Invoice -->
+    <section class="box">
+      <h2>4. My Orders &amp; Invoice Details</h2>
+      <div id="orders-list">Log in to view your orders.</div>
+      <div id="invoice-box" class="invoice"></div>
+    </section>
   </main>
+
   <script src="app.js"></script>
 </body>
 </html>
